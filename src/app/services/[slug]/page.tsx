@@ -98,10 +98,10 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
       <section className="section section--cream" aria-labelledby="gallery-title">
         <div className="container">
           <div className="split-heading">
-            <SectionHeading eyebrow="Our work" title={<span id="gallery-title">{s.short.replace(/s$/, "")} <em>projects</em></span>} />
+            <SectionHeading eyebrow="Our work" title={<span id="gallery-title">{s.short.replace(/s$/, "")} <em>projects</em>.</span>} />
             <div className="split-heading__aside" data-reveal>
-              <p>Select any photograph to view it full screen.</p>
-              <Link href={`/projects/#${galleryKey}`} className="text-link">See all projects <ArrowRight size={15} /></Link>
+              <p>Tap any photo to view it full screen.</p>
+              <Link href={`/projects/#${galleryKey}`} className="text-link">See All Projects <ArrowRight size={15} /></Link>
             </div>
           </div>
           <div data-reveal>
@@ -141,7 +141,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
       {/* Other services */}
       <section className="section section--compact section--paper" aria-labelledby="other-title">
         <div className="container">
-          <h2 id="other-title" className="other-services__title" data-reveal>Explore our other <em>flooring</em></h2>
+          <h2 id="other-title" className="other-services__title" data-reveal>Explore our other <em>flooring</em>.</h2>
           <ul className="other-services" data-reveal>
             {others.map((o) => (
               <li key={o.slug}>

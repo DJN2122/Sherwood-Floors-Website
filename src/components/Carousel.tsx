@@ -7,8 +7,8 @@ type Props = {
   children: ReactNode;
   /** Accessible name for the carousel region */
   label: string;
-  /** "cards" for category cards, "photos" for project photographs */
-  variant?: "cards" | "photos";
+  /** "cards" for category cards, "photos" for project photographs, "reviews" for review cards */
+  variant?: "cards" | "photos" | "reviews";
   /** Autoplay delay in milliseconds */
   interval?: number;
   className?: string;

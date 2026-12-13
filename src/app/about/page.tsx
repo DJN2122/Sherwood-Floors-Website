@@ -17,10 +17,10 @@ export const metadata: Metadata = pageMeta({
 });
 
 const values = [
-  { title: "Experience", text: "Seven years installing laminate, LVT, engineered wood, herringbone and staircases." },
-  { title: "Professionalism", text: "We turn up when we say we will, communicate clearly and respect your home." },
-  { title: "Attention to detail", text: "Balanced cuts, true patterns, neat thresholds and tidy edges." },
-  { title: "Customer satisfaction", text: "Every project is approached with care, so the finished floor meets your expectations." },
+  { title: "Experience", text: "Seven years of fitting floors, day in, day out." },
+  { title: "Professionalism", text: "On time, clear and respectful of your home." },
+  { title: "Attention to detail", text: "Balanced cuts, true patterns and tidy edges." },
+  { title: "Customer satisfaction", text: "A finished floor that meets your expectations." },
 ];
 
 export default function AboutPage() {
@@ -29,7 +29,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About us"
         title={<>Seven years of floors, fitted with <em>pride</em>.</>}
-        lead="Sherwood Floors is a Dublin flooring installation company built on attention to detail, quality workmanship and excellent customer service."
+        lead="A Dublin flooring company built on attention to detail, quality workmanship and great customer service."
         image="S2"
         imagePosition="50% 55%"
         crumbs={[{ label: "About Us" }]}
@@ -41,13 +41,11 @@ export default function AboutPage() {
             <p className="eyebrow">Our story</p>
             <h2 className="display-2">Built on <em>reputation</em>, not shortcuts.</h2>
             <p className="lead" style={{ color: "var(--ink)" }}>
-              For seven years, Sherwood Floors has installed floors for homeowners and businesses across Dublin and the
-              surrounding counties.
+              For seven years, we have fitted floors for homes and businesses across Dublin and the surrounding counties.
             </p>
             <p>
-              Our reputation has been built one project at a time. The details that matter most are often the ones you never
-              notice when they are done properly: a level base, a pattern that runs true, a clean cut around a door frame. We
-              listen, give honest advice and look after every customer.
+              Our reputation has grown one project at a time, through careful workmanship, honest advice and looking after
+              every customer.
             </p>
           </div>
           <div className="split__media" data-reveal data-reveal-delay={1}>
@@ -85,10 +83,10 @@ export default function AboutPage() {
       <section className="section section--compact section--paper" aria-labelledby="work-title">
         <div className="container">
           <div className="split-heading">
-            <SectionHeading eyebrow="Our work" title={<span id="work-title">Seen <em>underfoot</em>.</span>} />
+            <SectionHeading eyebrow="Projects" title={<span id="work-title">Recent <em>floors</em>.</span>} />
             <div className="split-heading__aside" data-reveal>
-              <p>A few recent floors. Every photograph is of our own work.</p>
-              <Link href="/projects/" className="text-link">See all projects <ArrowRight size={15} /></Link>
+              <p>A few highlights from our portfolio.</p>
+              <Link href="/projects/" className="text-link">See All Projects <ArrowRight size={15} /></Link>
             </div>
           </div>
           <div className="photo-strip" data-reveal>

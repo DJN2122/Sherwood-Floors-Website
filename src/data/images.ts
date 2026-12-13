@@ -97,11 +97,11 @@ export type GalleryGroup = {
 
 const groupDefs: Omit<GalleryGroup, "ids">[] = [
   { key: "laminate", title: "Laminate Flooring", short: "Laminate", folder: "laminate", service: "laminate-flooring", cover: "L5", text: "Hard-wearing wood looks for kitchens, hallways and family rooms." },
-  { key: "lvt", title: "LVT Flooring", short: "LVT", folder: "lvt", service: "lvt-flooring", cover: "LVT2", text: "Warm, quiet and water-resistant, in plank and herringbone formats." },
+  { key: "lvt", title: "LVT Flooring", short: "LVT", folder: "lvt", service: "lvt-flooring", cover: "LVT2", text: "Warm, quiet and water-resistant, in plank and herringbone." },
   { key: "engineered", title: "Engineered Wood Flooring", short: "Engineered Wood", folder: "engineered", service: "engineered-wood-flooring", cover: "E4", text: "Real oak in wide planks, herringbone and bordered designs." },
   { key: "herringbone", title: "Herringbone Flooring", short: "Herringbone", folder: "laminate-herringbone", service: "herringbone-flooring", cover: "LH2", text: "The classic pattern, set out precisely from the centre line." },
   { key: "stairs", title: "Staircase Flooring", short: "Staircases", folder: "stairs", service: "staircase-flooring", cover: "S7", text: "Treads and risers measured, cut and fitted step by step." },
-  { key: "subfloor", title: "Subfloor Levelling", short: "Subfloor", folder: "self-levelling", service: "subfloor-preparation", cover: "SL3", text: "The flat, sound base that every floor we fit sits on." },
+  { key: "subfloor", title: "Subfloor Levelling", short: "Subfloor", folder: "self-levelling", service: "subfloor-preparation", cover: "SL3", text: "Preparation and self-levelling before every new floor." },
 ];
 
 export const galleries: GalleryGroup[] = groupDefs.map((g) => ({

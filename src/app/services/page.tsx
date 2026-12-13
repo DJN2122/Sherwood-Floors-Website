@@ -27,10 +27,10 @@ const secondary: Record<string, string> = {
 };
 
 const process = [
-  { title: "Get in touch", text: "WhatsApp, call or email us. Tell us about the rooms, the look you’re after and your timing. Photos are welcome." },
-  { title: "Your quote", text: "We talk through your options, look at the space and provide a clear, free quote." },
-  { title: "Preparation", text: "We prepare the subfloor properly (including levelling where needed) so the new floor starts on a sound base." },
-  { title: "Installation", text: "Your floor is installed with care and precision, with tidy finishing at doors, thresholds and skirting." },
+  { title: "Get in touch", text: "WhatsApp, call or email us. Photos of the space are welcome." },
+  { title: "Your quote", text: "We look at the space and give you a clear, free quote." },
+  { title: "Preparation", text: "We prepare and level the subfloor where needed." },
+  { title: "Installation", text: "Your floor is fitted with care, down to the last threshold." },
 ];
 
 export default function ServicesPage() {
@@ -38,15 +38,15 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="Flooring services"
-        title={<>Flooring, <em>expertly</em> installed.</>}
-        lead="Six specialist services, one standard of workmanship. Explore the floors we install for homes and businesses across Dublin and the surrounding counties."
+        title={<>Our flooring <em>services</em>.</>}
+        lead="Six specialist services. One standard of workmanship."
         image="E6"
         imagePosition="50% 70%"
         crumbs={[{ label: "Services" }]}
       >
         <div className="btn-row">
           <Button href={whatsappUrl()} variant="whatsapp" icon={<WhatsApp size={18} />}>WhatsApp Us</Button>
-          <Button href="/contact/" variant="outline-light">Contact details</Button>
+          <Button href="/contact/" variant="outline-light">Contact Details</Button>
         </div>
       </PageHero>
 
@@ -65,7 +65,7 @@ export default function ServicesPage() {
                 <ul className="tag-list" aria-label={`${s.name} options`}>
                   {s.options.slice(0, 5).map((o) => <li key={o.title}>{o.title}</li>)}
                 </ul>
-                <Button href={`/services/${s.slug}/`} arrow>Explore {s.short.toLowerCase() === "lvt" ? "LVT" : s.short.toLowerCase()}</Button>
+                <Button href={`/services/${s.slug}/`} arrow>Explore {s.short}</Button>
               </div>
             </article>
           ))}

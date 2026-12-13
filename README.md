@@ -21,7 +21,7 @@ Requires Node 18.18+ (built and tested on Node 24).
 | Business details (phone, email, Instagram, areas) | `src/data/site.ts` |
 | Service page content (all 6 services) | `src/data/services.ts` |
 | Photo catalogue, alt text, gallery categories | `src/data/images.ts` |
-| Reviews (**placeholders, replace before launch**) | `src/data/testimonials.ts` |
+| Reviews (genuine only on the live site) | `src/data/testimonials.ts` |
 | Pages | `src/app/**/page.tsx` |
 | Reusable components | `src/components/` |
 | All styling / design tokens | `src/app/globals.css` |
@@ -49,14 +49,19 @@ Carousels pause on hover, focus and touch, stop when off-screen, and do not auto
   `https://wa.me/353872338638` with the pre-filled quote message. That's the WhatsApp app on phones and
   WhatsApp Web/Desktop on computers.
 - `google.reviewsUrl` / `google.writeReviewUrl`: paste the Google Business Profile links here. Until then,
-  the "See our Google reviews" button stays hidden and "Leave a review" falls back to an email feedback link.
+  the "Read All Reviews" button stays hidden and "Leave a Review" falls back to an email feedback link.
 
 There's deliberately no contact form. Visitors contact the business by WhatsApp, phone or email.
 
 ## Reviews
-`src/data/testimonials.ts` holds three **placeholder** cards. They're labelled on the page, use grey stars,
-carry no Google mark and show no overall rating. Add genuine Google reviews with `placeholder: false`; gold
-stars, the Google "G" and the average rating then appear automatically. Don't publish invented reviews.
+The homepage reviews section is an auto-playing carousel that shows **genuine reviews only**.
+It stays hidden on the live site until at least one genuine review exists.
+
+To add one, copy it from the Google Business Profile into `src/data/testimonials.ts` with `placeholder: false`
+(name as shown on Google, date, rating 1 to 5, text). The carousel and average rating then appear automatically.
+
+The entries marked `placeholder: true` are layout previews. They appear only in local development (`npm run dev`),
+tagged "Dev preview only", and are never included in the production build. Don't publish invented reviews.
 
 ## Deploying (GitHub Pages)
 The live site (https://sherwoodfloors.ie) is hosted on GitHub Pages. Every push to `main` runs
@@ -69,7 +74,7 @@ Any other static host works too: build with `npm run build` and serve the `out` 
 
 ## Before launch checklist
 - [ ] Add the Google review links (`site.google` in `src/data/site.ts`).
-- [ ] Replace the placeholder reviews with genuine Google reviews (`src/data/testimonials.ts`).
+- [ ] Add genuine Google reviews to `src/data/testimonials.ts` to switch on the reviews carousel.
 - [ ] Submit `/sitemap.xml` in Google Search Console. Consider a Google Business Profile.
 
 The previous "coming soon" page is kept as `coming-soon.html` for reference. It isn't part of the build.

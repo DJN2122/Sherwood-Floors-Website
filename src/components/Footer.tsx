@@ -11,10 +11,6 @@ export default function Footer() {
       <div className="container site-footer__grid">
         <div className="site-footer__brand">
           <FullLogo tone="cream" className="site-footer__logo" />
-          <p>
-            Domestic and commercial flooring installation across Dublin, Meath, Kildare, Wicklow and up towards Drogheda.
-            {` ${site.yearsExperience}`} years of experience. Fully insured.
-          </p>
         </div>
 
         <nav className="site-footer__col" aria-label="Flooring services">
@@ -42,7 +38,7 @@ export default function Footer() {
         <div className="site-footer__col">
           <h2 className="site-footer__title">Get in touch</h2>
           <ul className="site-footer__contact">
-            <li><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer"><WhatsApp size={17} /> WhatsApp us</a></li>
+            <li><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer"><WhatsApp size={17} /> WhatsApp Us</a></li>
             <li><a href={site.phone.href}><Phone size={17} /> {site.phone.display}</a></li>
             <li><a href={`mailto:${site.email}`}><Mail size={17} /> {site.email}</a></li>
             <li>

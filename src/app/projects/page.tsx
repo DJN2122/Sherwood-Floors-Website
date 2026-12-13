@@ -22,7 +22,7 @@ export default function ProjectsPage() {
       <PageHero
         eyebrow="Our projects"
         title={<>Our work, <em>floor</em> by floor.</>}
-        lead="Real Sherwood Floors installations, grouped by flooring type. Select any photograph to view it full screen."
+        lead="Real installations, grouped by flooring type. Tap any photo to view it full screen."
         image="E8"
         imagePosition="50% 60%"
         crumbs={[{ label: "Projects" }]}
@@ -38,7 +38,7 @@ export default function ProjectsPage() {
           {galleries.map((g) => (
             <li key={g.key}>
               <a href={`#${g.key}`} className="project-nav__link">
-                {g.short} <span>{g.ids.length}</span>
+                {g.short}
               </a>
             </li>
           ))}
@@ -55,13 +55,13 @@ export default function ProjectsPage() {
           <div className="container">
             <header className="project-group__head" data-reveal>
               <div>
-                <p className="eyebrow">{String(i + 1).padStart(2, "0")} · {g.ids.length} photographs</p>
+                <p className="eyebrow">Gallery {String(i + 1).padStart(2, "0")}</p>
                 <h2 id={`${g.key}-title`} className="display-2">{g.title}</h2>
               </div>
               <div className="project-group__aside">
                 <p>{g.text}</p>
                 <Link href={`/services/${g.service}/`} className="text-link">
-                  About this service <ArrowRight size={15} />
+                  About This Service <ArrowRight size={15} />
                 </Link>
               </div>
             </header>

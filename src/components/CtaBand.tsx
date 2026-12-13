@@ -12,7 +12,7 @@ type Props = {
 /** Closing call-to-action used at the foot of most pages. */
 export default function CtaBand({
   title = "Let’s talk about your floor.",
-  text = "Message us on WhatsApp or give us a call to talk through your project and arrange a free, no-obligation quote. We cover Dublin and the surrounding counties, from Wicklow to Drogheda.",
+  text = "Message us on WhatsApp or give us a call for a free, no-obligation quote.",
   image = "LVT5",
 }: Props) {
   return (
@@ -29,7 +29,7 @@ export default function CtaBand({
           <Button href={site.phone.href} variant="outline-light" icon={<Phone size={16} />}>Call {site.phone.display}</Button>
         </div>
         <a className="cta-band__email" href={`mailto:${site.email}`}>
-          <Mail size={16} /> Or email us at {site.email}
+          <Mail size={16} /> Or email {site.email}
         </a>
       </div>
     </section>

@@ -17,31 +17,11 @@ export const metadata: Metadata = pageMeta({
 });
 
 const regions = [
-  {
-    name: "Dublin",
-    heading: "Flooring installation in Dublin",
-    text: "Dublin is at the heart of the area we serve. We install laminate, LVT, engineered wood, herringbone and staircase flooring in homes and commercial premises across the city and county, from period houses to new-build apartments.",
-  },
-  {
-    name: "Meath",
-    heading: "Flooring installers in Meath",
-    text: "We regularly travel into Meath for domestic and commercial flooring projects, including new builds and extensions where proper subfloor preparation and levelling is essential.",
-  },
-  {
-    name: "Kildare",
-    heading: "Flooring installers in Kildare",
-    text: "Homeowners and businesses in Kildare can call on Sherwood Floors for the full range of our services, from straight plank laminate to bespoke engineered wood designs.",
-  },
-  {
-    name: "Wicklow",
-    heading: "Flooring installers in Wicklow",
-    text: "Our service area stretches south into Wicklow, where we install everything from durable LVT in busy family homes to statement herringbone hallways and staircases.",
-  },
-  {
-    name: "Towards Drogheda",
-    heading: "North Dublin and towards Drogheda",
-    text: "To the north, we cover the coastal corridor up towards Drogheda, bringing the same care and workmanship to every project, wherever it is.",
-  },
+  { name: "Dublin", heading: "Flooring installation in Dublin", text: "The heart of our service area, from period houses to new-build apartments." },
+  { name: "Meath", heading: "Flooring installers in Meath", text: "Homes, extensions and new builds, with proper subfloor preparation." },
+  { name: "Kildare", heading: "Flooring installers in Kildare", text: "Our full range of services, from laminate to bespoke engineered wood." },
+  { name: "Wicklow", heading: "Flooring installers in Wicklow", text: "Durable LVT, statement herringbone hallways and staircases." },
+  { name: "Towards Drogheda", heading: "North Dublin and towards Drogheda", text: "The coastal corridor north, with the same care on every project." },
 ];
 
 export default function ServiceAreasPage() {
@@ -50,7 +30,7 @@ export default function ServiceAreasPage() {
       <PageHero
         eyebrow="Service areas"
         title={<>From <em>Wicklow</em> to Drogheda.</>}
-        lead="Sherwood Floors provides domestic and commercial flooring installation throughout Dublin and the surrounding counties."
+        lead="Domestic and commercial flooring across Dublin and the surrounding counties."
         image="LVT1"
         imagePosition="50% 70%"
         crumbs={[{ label: "Service Areas" }]}
@@ -64,8 +44,8 @@ export default function ServiceAreasPage() {
         <div className="container">
           <SectionHeading
             eyebrow="Where we work"
-            title={<>Local flooring specialists for the <em>greater Dublin</em> area.</>}
-            intro="Not sure whether we cover your location? Get in touch. If you are within reach of Dublin, there is a very good chance we can help."
+            title={<>Local flooring specialists for <em>greater Dublin</em>.</>}
+            intro="Not sure if we cover your area? Just ask. If you are within reach of Dublin, we can most likely help."
           />
           <ul className="area-list">
             {regions.map((r, i) => (
@@ -82,7 +62,7 @@ export default function ServiceAreasPage() {
 
       <section className="section section--compact section--cream" aria-labelledby="available-title">
         <div className="container center">
-          <h2 id="available-title" className="other-services__title">Available in <em>every area</em></h2>
+          <h2 id="available-title" className="other-services__title">Available in <em>every area</em>.</h2>
           <ul className="chip-links">
             {services.map((s) => (
               <li key={s.slug}><Link href={`/services/${s.slug}/`}>{s.name}</Link></li>

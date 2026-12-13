@@ -13,10 +13,9 @@ export default function CategoryCarousel({ keys = ["laminate", "lvt", "engineere
         <Link key={g.key} href={`/projects/#${g.key}`} className="cat-card">
           <Photo id={g.cover} sizes="(min-width: 1180px) 420px, (min-width: 700px) 48vw, 82vw" position="50% 62%" />
           <span className="cat-card__body">
-            <span className="cat-card__count">{g.ids.length} photographs</span>
             <span className="cat-card__title">{g.title}</span>
             <span className="cat-card__link">
-              View gallery <ArrowRight size={15} />
+              View Gallery <ArrowRight size={15} />
             </span>
           </span>
         </Link>

@@ -20,9 +20,9 @@ export const metadata: Metadata = pageMeta({
 });
 
 const values = [
-  { title: "Attention to detail", text: "Accurate setting-out, careful cuts and tidy finishing at every threshold." },
-  { title: "Quality workmanship", text: "Preparation done properly, so every floor starts on a sound base." },
-  { title: "Customer service first", text: "Clear communication from the first message to the finished floor." },
+  { title: "Attention to detail", text: "Precise setting-out and tidy finishing." },
+  { title: "Quality workmanship", text: "Every floor starts on a properly prepared base." },
+  { title: "Customer service first", text: "Clear communication from start to finish." },
 ];
 
 export default function Home() {
@@ -34,7 +34,7 @@ export default function Home() {
           <Photo id="LH3" priority sizes="100vw" position="50% 40%" alt="" />
         </div>
         <div className="container hero__content">
-          <p className="hero__eyebrow">Sherwood Floors · Dublin &amp; surrounding counties</p>
+          <p className="hero__eyebrow">Sherwood Floors · Dublin &amp; Surrounding Counties</p>
           <h1 id="hero-title" className="hero__title">
             Premium flooring installation for homes and commercial spaces
           </h1>
@@ -65,7 +65,7 @@ export default function Home() {
             />
             <div className="split-heading__aside" data-reveal>
               <p>From hard-wearing laminate to real oak herringbone, we install the floors that suit the way you live.</p>
-              <Link href="/services/" className="text-link">All flooring services <ArrowRight size={15} /></Link>
+              <Link href="/services/" className="text-link">All Flooring Services <ArrowRight size={15} /></Link>
             </div>
           </div>
           <div className="service-grid">
@@ -80,8 +80,8 @@ export default function Home() {
           <div className="split-heading">
             <SectionHeading eyebrow="Recent installations" title={<span id="projects-title">Real floors, in <em>real homes</em>.</span>} />
             <div className="split-heading__aside" data-reveal>
-              <p>Every photograph is of our own work. Choose a category to see the full gallery.</p>
-              <Link href="/projects/" className="text-link">All projects <ArrowRight size={15} /></Link>
+              <p>Our own work, in homes across Dublin and beyond.</p>
+              <Link href="/projects/" className="text-link">All Projects <ArrowRight size={15} /></Link>
             </div>
           </div>
           <div data-reveal>
@@ -104,8 +104,7 @@ export default function Home() {
             <p className="eyebrow">About Sherwood Floors</p>
             <h2 id="about-title" className="display-2">A reputation built <em>one floor</em> at a time.</h2>
             <p>
-              We take pride in the details most people never notice, until they are done badly. Every project is approached with
-              care, from the first conversation to the final sweep.
+              We take pride in the details most people never notice, from the first conversation to the final sweep.
             </p>
             <ul className="value-list">
               {values.map((v) => (
@@ -116,7 +115,7 @@ export default function Home() {
               ))}
             </ul>
             <div className="btn-row">
-              <Button href="/about/" variant="outline" arrow>More about us</Button>
+              <Button href="/about/" variant="outline" arrow>More About Us</Button>
             </div>
           </div>
         </div>
