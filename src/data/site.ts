@@ -6,7 +6,7 @@ export const site = {
   name: "Sherwood Floors",
   tagline: "Flooring installation in Dublin & surrounding counties",
   // Live domain. NEXT_PUBLIC_SITE_URL can override it (e.g. for a staging copy).
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.sherwoodfloors.ie").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://sherwoodfloors.ie").replace(/\/$/, ""),
   yearsExperience: 7,
   phone: {
     display: "087 233 8638",

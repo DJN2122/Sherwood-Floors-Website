@@ -37,7 +37,7 @@ To add a photo, put it in the right `/images` folder and add an entry in `src/da
 
 **Environment variable** (copy `.env.example` to `.env.local`, or set it in your hosting dashboard):
 
-- `NEXT_PUBLIC_SITE_URL` (optional): the site defaults to the live domain `https://www.sherwoodfloors.ie` for canonical
+- `NEXT_PUBLIC_SITE_URL` (optional): the site defaults to the live domain `https://sherwoodfloors.ie` for canonical
   URLs, the sitemap, Open Graph and structured data. Only set this to override it, e.g. for a staging copy.
 
 **In `src/data/site.ts`:**
@@ -55,9 +55,14 @@ There's deliberately no contact form. Visitors contact the business by WhatsApp,
 carry no Google mark and show no overall rating. Add genuine Google reviews with `placeholder: false`; gold
 stars, the Google "G" and the average rating then appear automatically. Don't publish invented reviews.
 
-## Deploying
-Any static host works: Netlify, Vercel, Cloudflare Pages, GitHub Pages or an ordinary web server.
-Use build command `npm run build` and output directory `out`.
+## Deploying (GitHub Pages)
+The live site (https://sherwoodfloors.ie) is hosted on GitHub Pages. Every push to `main` runs
+`.github/workflows/deploy.yml`, which builds the site and publishes the `out/` folder.
+
+One-time setup: in the GitHub repo, open **Settings → Pages → Build and deployment** and set the **Source** to
+**GitHub Actions**. The custom domain stays `sherwoodfloors.ie` (also kept in `public/CNAME`).
+
+Any other static host works too: build with `npm run build` and serve the `out` directory.
 
 ## Before launch checklist
 - [ ] Add the Google review links (`site.google` in `src/data/site.ts`).
