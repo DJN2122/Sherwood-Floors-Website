@@ -26,7 +26,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build
+      # Retry once: the build downloads Google Fonts, and a brief network blip should not fail the deploy
+      - run: npm run build || (sleep 20 && npm run build)
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
