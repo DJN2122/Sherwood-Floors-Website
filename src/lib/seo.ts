@@ -22,7 +22,7 @@ export function pageMeta({ title, description, path, image }: { title: string; d
   };
 }
 
-/** LocalBusiness structured data — only verified details supplied by the business. */
+/** LocalBusiness structured data: only verified details supplied by the business. */
 export function businessJsonLd() {
   return {
     "@context": "https://schema.org",

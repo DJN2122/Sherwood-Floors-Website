@@ -1,11 +1,11 @@
 /**
  * Customer reviews shown in the homepage "Google Reviews" section.
  *
- * The entries below are PLACEHOLDERS for layout only — they are labelled as such on the
+ * The entries below are PLACEHOLDERS for layout only. They are labelled as such on the
  * page, use grey (not gold) stars and carry no Google branding. Never publish invented reviews.
  *
  * To add a genuine review, copy it from the Google Business Profile and set:
- *   placeholder: false, source: "google", rating (1–5), name (as shown on Google), date, text.
+ *   placeholder: false, source: "google", rating (1 to 5), name (as shown on Google), date, text.
  * Genuine Google reviews then display gold stars and the Google "G" mark automatically.
  */
 export type Review = {
@@ -25,7 +25,7 @@ export const reviews: Review[] = [
     name: "Sample review",
     date: "Herringbone · Dublin",
     rating: 5,
-    text: "Beautiful herringbone hallway. Neat, tidy and finished on time — couldn't be happier.",
+    text: "Beautiful herringbone hallway. Neat, tidy and finished on time. Couldn't be happier.",
   },
   {
     placeholder: true,
@@ -33,7 +33,7 @@ export const reviews: Review[] = [
     name: "Sample review",
     date: "LVT · Meath",
     rating: 5,
-    text: "Great communication from start to finish. The levelling made a huge difference — the floor is perfect.",
+    text: "Great communication from start to finish. The levelling made a huge difference. The floor is perfect.",
   },
   {
     placeholder: true,

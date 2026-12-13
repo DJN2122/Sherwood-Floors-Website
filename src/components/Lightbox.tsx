@@ -1,87 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { categoryLabels, photosFor, type Category, type Photo as PhotoT } from "@/data/images";
-import Photo, { srcFor } from "./Photo";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { Photo as PhotoT } from "@/data/images";
+import { srcFor } from "./Photo";
 import { ArrowLeft, ArrowRight, Close } from "./Icons";
 
-type Props = {
-  ids: string[];
-  /** Show category filter buttons */
-  filters?: Category[];
-  /** Visual rhythm: tiles alternate between these aspect ratios */
-  columns?: 2 | 3 | 4;
-  label?: string;
-};
-
-const SHAPES = ["tall", "square", "standard", "standard", "tall", "square"];
-
-export default function Gallery({ ids, filters, columns = 3, label = "Project gallery" }: Props) {
-  const all = useMemo(() => photosFor(ids), [ids]);
-  const [filter, setFilter] = useState<Category | "all">("all");
-  const [index, setIndex] = useState<number | null>(null);
-
-  const visible = useMemo(() => (filter === "all" ? all : all.filter((p) => p.categories.includes(filter))), [all, filter]);
-
-  // Read ?category= from the URL so service pages can deep-link into a filtered view
-  useEffect(() => {
-    if (!filters) return;
-    const c = new URLSearchParams(window.location.search).get("category") as Category | null;
-    if (c && filters.includes(c)) setFilter(c);
-  }, [filters]);
-
-  const choose = (c: Category | "all") => {
-    setFilter(c);
-    if (filters) {
-      const url = new URL(window.location.href);
-      if (c === "all") url.searchParams.delete("category");
-      else url.searchParams.set("category", c);
-      window.history.replaceState(null, "", url);
-    }
-  };
-
-  return (
-    <div className="gallery">
-      {filters && (
-        <div className="gallery__filters" role="group" aria-label="Filter projects by flooring type">
-          {(["all", ...filters] as const).map((c) => {
-            const count = c === "all" ? all.length : all.filter((p) => p.categories.includes(c)).length;
-            return (
-              <button
-                key={c}
-                type="button"
-                className={["filter-btn", filter === c && "is-active"].filter(Boolean).join(" ")}
-                aria-pressed={filter === c}
-                onClick={() => choose(c)}
-              >
-                {c === "all" ? "All projects" : categoryLabels[c]}
-                <span className="filter-btn__count">{count}</span>
-              </button>
-            );
-          })}
-        </div>
-      )}
-      <p className="sr-only" aria-live="polite">
-        Showing {visible.length} photographs
-      </p>
-      <ul className={`gallery__grid gallery__grid--${columns}`} aria-label={label} key={filter}>
-        {visible.map((p, i) => (
-          <li key={p.id} className={`gallery__item gallery__item--${SHAPES[i % SHAPES.length]}`} style={{ animationDelay: `${Math.min(i, 12) * 40}ms` }}>
-            <button type="button" className="gallery__btn" onClick={() => setIndex(i)} aria-label={`View larger: ${p.alt}`}>
-              <Photo id={p.id} sizes={`(min-width: 1100px) ${Math.round(100 / columns)}vw, (min-width: 640px) 50vw, 100vw`} position="50% 62%" />
-              <span className="gallery__caption" aria-hidden>
-                <span>{p.categories.map((c) => categoryLabels[c]).join(" · ")}</span>
-              </span>
-            </button>
-          </li>
-        ))}
-      </ul>
-      {index !== null && <Lightbox items={visible} index={index} onIndex={setIndex} onClose={() => setIndex(null)} />}
-    </div>
-  );
-}
-
-function Lightbox({ items, index, onIndex, onClose }: { items: PhotoT[]; index: number; onIndex: (i: number) => void; onClose: () => void }) {
+/** Full-screen photo viewer with keyboard, swipe and focus-trap support. */
+export default function Lightbox({ items, index, onIndex, onClose }: { items: PhotoT[]; index: number; onIndex: (i: number) => void; onClose: () => void }) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const touchX = useRef<number | null>(null);

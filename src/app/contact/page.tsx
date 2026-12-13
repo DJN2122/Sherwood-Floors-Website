@@ -27,7 +27,7 @@ export default function ContactPage() {
             <p className="eyebrow">Contact Sherwood Floors</p>
             <h1 className="display-1">Let’s talk about your <em>floor</em>.</h1>
             <p className="lead contact-hero__lead">
-              The quickest way to reach us is on WhatsApp — send a few details and photos of the space, and we’ll get back to
+              The quickest way to reach us is on WhatsApp. Send a few details and photos of the space, and we’ll get back to
               you about a free, no-obligation quote.
             </p>
 
@@ -91,7 +91,7 @@ export default function ContactPage() {
             </div>
             <div className="contact-details__wide">
               <dt><Pin size={15} /> Service areas</dt>
-              <dd>Dublin, Meath, Kildare and Wicklow — extending from Wicklow to Drogheda. Domestic and commercial projects.</dd>
+              <dd>Dublin, Meath, Kildare and Wicklow, extending from Wicklow to Drogheda. Domestic and commercial projects.</dd>
             </div>
           </dl>
         </div>

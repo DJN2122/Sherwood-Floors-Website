@@ -20,7 +20,6 @@ export type Service = {
   benefits: { title: string; text: string }[];
   considerations: { title: string; text: string }[];
   gallery: string[];
-  related: string[];
 };
 
 export const services: Service[] = [
@@ -34,19 +33,19 @@ export const services: Service[] = [
       "Laminate flooring installation in Dublin, Meath, Kildare and Wicklow. Straight plank and herringbone laminate fitted with care by Sherwood Floors. Request a free quote.",
     heroImage: "LH3",
     cardImage: "L1",
-    cardText: "Hard-wearing, realistic wood looks in straight plank or herringbone — a smart choice for busy homes.",
+    cardText: "Hard-wearing, realistic wood looks in straight plank or herringbone. A smart choice for busy homes.",
     headline: "Laminate flooring, fitted to look its very best.",
     lead:
       "Modern laminate captures the grain and warmth of real timber while standing up to everyday family life. The difference between a good laminate floor and a great one is in the fitting.",
     body: [
-      "We install laminate in hallways, living rooms, kitchens, bedrooms and open-plan spaces across Dublin and the surrounding counties. Whether you have chosen a pale Scandinavian oak or a rich, rustic plank, we plan the layout around the room — the direction of the light, the longest sight lines and the way one room flows into the next.",
+      "We install laminate in hallways, living rooms, kitchens, bedrooms and open-plan spaces across Dublin and the surrounding counties. Whether you have chosen a pale Scandinavian oak or a rich, rustic plank, we plan the layout around the room: the direction of the light, the longest sight lines and the way one room flows into the next.",
       "Careful preparation underneath, the right underlay, accurate cuts around door frames and neat finishing at thresholds and skirting are what make laminate look considered rather than ‘just put down’. That is where we put our attention.",
     ],
     optionsHeading: "Laminate layouts we install",
     options: [
       {
         title: "Straight plank laminate",
-        text: "The classic layout. Long boards laid in the direction that best suits the room, with staggered joints for a natural, random look — ideal for open-plan living and long hallways.",
+        text: "The classic layout. Long boards laid in the direction that best suits the room, with staggered joints for a natural, random look, ideal for open-plan living and long hallways.",
       },
       {
         title: "Herringbone laminate",
@@ -65,7 +64,6 @@ export const services: Service[] = [
       { title: "Transitions", text: "We plan thresholds between rooms and different floor types so the changes are neat and safe underfoot." },
     ],
     gallery: ["L1", "L2", "L3", "L4", "L5", "L6", "LH1", "LH2", "LH4"],
-    related: ["lvt-flooring", "herringbone-flooring", "staircase-flooring"],
   },
   {
     slug: "lvt-flooring",
@@ -80,9 +78,9 @@ export const services: Service[] = [
     cardText: "Luxury vinyl tile: warm, quiet and water-resistant, in plank or herringbone formats.",
     headline: "Luxury vinyl tile, laid with precision.",
     lead:
-      "LVT is one of the most versatile floors you can choose — comfortable underfoot, quiet, and highly resistant to water. It suits kitchens, hallways and family spaces where a floor needs to work hard and still look beautiful.",
+      "LVT is one of the most versatile floors you can choose: comfortable underfoot, quiet, and highly resistant to water. It suits kitchens, hallways and family spaces where a floor needs to work hard and still look beautiful.",
     body: [
-      "Luxury vinyl tile reproduces the look of natural wood with remarkable detail. Because it is so slim and flexible, the quality of the finished floor depends heavily on what lies beneath it — any unevenness in the subfloor can show through over time.",
+      "Luxury vinyl tile reproduces the look of natural wood with remarkable detail. Because it is so slim and flexible, the quality of the finished floor depends heavily on what lies beneath it, and any unevenness in the subfloor can show through over time.",
       "That is why every LVT project starts with an honest assessment of the subfloor. Where needed we prepare and level the base before installation, then set out the floor so the planks or herringbone pattern run cleanly through each room.",
     ],
     optionsHeading: "LVT formats we install",
@@ -108,7 +106,6 @@ export const services: Service[] = [
       { title: "Continuous flow", text: "Because LVT suits most rooms, it can run through kitchens, hallways and living areas for a seamless look." },
     ],
     gallery: ["LVT1", "LVT2", "LVT3", "LVT4", "LVT5"],
-    related: ["subfloor-preparation", "laminate-flooring", "herringbone-flooring"],
   },
   {
     slug: "engineered-wood-flooring",
@@ -120,17 +117,17 @@ export const services: Service[] = [
       "Engineered wood flooring installers in Dublin. Straight plank, herringbone, chevron, custom designs, borders and inlays fitted by Sherwood Floors. Request a free quote.",
     heroImage: "E7",
     cardImage: "E9",
-    cardText: "Real timber with a stable core — from wide planks to herringbone, chevron, borders and inlays.",
+    cardText: "Real timber with a stable core, from wide planks to herringbone, chevron, borders and inlays.",
     headline: "Real wood, crafted into your home.",
     lead:
-      "Engineered wood brings the depth, texture and warmth of genuine timber with a stable, layered construction. It is our most versatile material — from simple wide planks to intricate patterns, borders and inlays.",
+      "Engineered wood brings the depth, texture and warmth of genuine timber with a stable, layered construction. It is our most versatile material, from simple wide planks to intricate patterns, borders and inlays.",
     body: [
       "Every engineered board has a real hardwood top layer, so no two floors look quite alike. Knots, grain and colour variation give it a character that only real wood can deliver, and it only gets better with time.",
-      "Patterned and bespoke engineered floors demand careful planning. We set out the floor from the centre lines of the room, align patterns with doorways and focal points, and finish edges with borders where the design calls for it. The result is a floor that looks as if it was designed for the room — because it was.",
+      "Patterned and bespoke engineered floors demand careful planning. We set out the floor from the centre lines of the room, align patterns with doorways and focal points, and finish edges with borders where the design calls for it. The result is a floor that looks as if it was designed for the room, because it was.",
     ],
     optionsHeading: "Engineered wood designs",
     options: [
-      { title: "Straight plank", text: "Wide or narrow boards in natural, brushed, oiled or lacquered finishes — calm, timeless and endlessly adaptable." },
+      { title: "Straight plank", text: "Wide or narrow boards in natural, brushed, oiled or lacquered finishes. Calm, timeless and endlessly adaptable." },
       { title: "Herringbone", text: "Blocks laid in the classic interlocking zig-zag. A statement in hallways and open-plan rooms alike." },
       { title: "Chevron", text: "Angled blocks meet in a crisp, continuous point, creating a sleek, directional pattern with a contemporary edge." },
       { title: "Custom designs", text: "Have a layout in mind? We will talk it through with you and plan how best to achieve it in your space." },
@@ -148,7 +145,6 @@ export const services: Service[] = [
       { title: "Pattern layout", text: "Herringbone, chevron and bordered designs need extra planning time and material allowance, which we account for in your quote." },
     ],
     gallery: ["E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "E9"],
-    related: ["herringbone-flooring", "staircase-flooring", "subfloor-preparation"],
   },
   {
     slug: "herringbone-flooring",
@@ -157,10 +153,10 @@ export const services: Service[] = [
     number: "04",
     seoTitle: "Herringbone Flooring Dublin | Specialist Herringbone Installers",
     metaDescription:
-      "Specialist herringbone flooring installation in Dublin, Meath, Kildare and Wicklow — in engineered wood, laminate and LVT. See our herringbone projects and request a free quote.",
+      "Specialist herringbone flooring installation in Dublin, Meath, Kildare and Wicklow, in engineered wood, laminate and LVT. See our herringbone projects and request a free quote.",
     heroImage: "E5",
     cardImage: "E7",
-    cardText: "Our specialist pattern — set out precisely in engineered wood, laminate or LVT.",
+    cardText: "Our specialist pattern, set out precisely in engineered wood, laminate or LVT.",
     headline: "Herringbone, set out with precision.",
     lead:
       "Few floors have the presence of herringbone. Its interlocking pattern draws the eye down a hallway, widens a room and adds a sense of craftsmanship to any interior. It is also the layout that most rewards an experienced installer.",
@@ -170,9 +166,9 @@ export const services: Service[] = [
     ],
     optionsHeading: "Herringbone in every material",
     options: [
-      { title: "Engineered wood herringbone", text: "Real oak blocks with natural variation — the most authentic and luxurious herringbone finish." },
+      { title: "Engineered wood herringbone", text: "Real oak blocks with natural variation: the most authentic and luxurious herringbone finish." },
       { title: "Laminate herringbone", text: "The classic pattern in a durable, cost-effective format with convincing timber detail." },
-      { title: "LVT herringbone", text: "Water-resistant and warm underfoot — perfect for herringbone kitchens and entrance halls." },
+      { title: "LVT herringbone", text: "Water-resistant and warm underfoot, perfect for herringbone kitchens and entrance halls." },
       { title: "Bordered herringbone", text: "A plank border frames the pattern along the walls for a tailored, finished look." },
     ],
     benefits: [
@@ -187,7 +183,6 @@ export const services: Service[] = [
       { title: "A flat base", text: "Short blocks show any unevenness, so subfloor preparation is especially important." },
     ],
     gallery: ["E7", "E3", "LH1", "E5", "LVT5", "E8", "LH2", "E6", "LVT2", "LH3", "LH4"],
-    related: ["engineered-wood-flooring", "laminate-flooring", "lvt-flooring"],
   },
   {
     slug: "staircase-flooring",
@@ -202,7 +197,7 @@ export const services: Service[] = [
     cardText: "Treads and risers clad to match your floors, finished with clean, precise detailing.",
     headline: "Staircases that complete the picture.",
     lead:
-      "Your staircase is often the first thing people see when they step inside. Finishing it to match — or beautifully complement — your new floors ties the whole home together.",
+      "Your staircase is often the first thing people see when they step inside. Finishing it to match (or beautifully complement) your new floors ties the whole home together.",
     body: [
       "Staircase flooring is detailed, exacting work. Each tread and riser is measured and cut individually, because no two steps in a staircase are ever quite the same. The nosing on every step must be consistent and secure, and the joints against the stringers need to be tight and clean.",
       "We transform tired carpeted or bare timber staircases with wood-effect and timber finishes, choosing a combination of treads and risers that suits your hallway. Matching the stairs to the floor below creates a continuous, considered look throughout the home.",
@@ -210,7 +205,7 @@ export const services: Service[] = [
     optionsHeading: "Staircase finishes",
     options: [
       { title: "Fully clad treads and risers", text: "Both the treads and the risers are finished in wood or a wood-effect material for a warm, continuous look." },
-      { title: "Wood treads with painted risers", text: "Timber-effect treads paired with crisp white risers — a bright, classic combination that suits many hallways." },
+      { title: "Wood treads with painted risers", text: "Timber-effect treads paired with crisp white risers: a bright, classic combination that suits many hallways." },
       { title: "Matched to your floors", text: "We coordinate the staircase finish with your hallway and landing floors so everything flows together." },
     ],
     benefits: [
@@ -225,7 +220,6 @@ export const services: Service[] = [
       { title: "Coordinating materials", text: "Planning the stairs alongside your floors makes it easier to achieve a perfect match." },
     ],
     gallery: ["S1", "S2", "S3", "S4", "S5", "S6", "S7"],
-    related: ["laminate-flooring", "engineered-wood-flooring", "herringbone-flooring"],
   },
   {
     slug: "subfloor-preparation",
@@ -237,13 +231,13 @@ export const services: Service[] = [
       "Subfloor preparation and self-levelling in Dublin and surrounding counties. Sherwood Floors prepares a flat, sound base so your new floor looks and performs as it should.",
     heroImage: "SL3",
     cardImage: "SL2",
-    cardText: "A properly prepared, level foundation — the part you never see, and the part that matters most.",
+    cardText: "A properly prepared, level foundation: the part you never see, and the part that matters most.",
     headline: "The foundation every great floor needs.",
     lead:
       "The finished floor is only as good as what lies beneath it. We provide a complete subfloor preparation and levelling service, so your new flooring has a flat, sound base before installation begins.",
     body: [
       "Most subfloors are not as flat as they look. Older concrete, patched screeds, extensions joining original floors, and areas where old flooring has been lifted can all leave dips, ridges and level changes. Lay a new floor straight over them and the problems soon show.",
-      "We assess the subfloor, carry out the necessary preparation and, where needed, apply a self-levelling compound to create a smooth, even surface. It is careful, unglamorous work — and it is the reason the floors we install look right and feel solid for years.",
+      "We assess the subfloor, carry out the necessary preparation and, where needed, apply a self-levelling compound to create a smooth, even surface. It is careful, unglamorous work, and it is the reason the floors we install look right and feel solid for years.",
     ],
     optionsHeading: "Why subfloor preparation matters",
     options: [
@@ -264,7 +258,6 @@ export const services: Service[] = [
       { title: "Planning ahead", text: "Levelling can slightly raise floor height, which we consider at doors and thresholds." },
     ],
     gallery: ["SL1", "SL2", "SL3"],
-    related: ["lvt-flooring", "engineered-wood-flooring", "laminate-flooring"],
   },
 ];
 

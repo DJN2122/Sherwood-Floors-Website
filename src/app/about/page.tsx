@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Button from "@/components/Button";
+import Link from "next/link";
 import CtaBand from "@/components/CtaBand";
 import PageHero from "@/components/PageHero";
 import Photo from "@/components/Photo";
 import SectionHeading from "@/components/SectionHeading";
-import { FullLogo } from "@/components/Logo";
-import { Check } from "@/components/Icons";
+import { ArrowRight } from "@/components/Icons";
+import { photo } from "@/data/images";
 import { site } from "@/data/site";
 import { pageMeta } from "@/lib/seo";
 
@@ -17,12 +17,10 @@ export const metadata: Metadata = pageMeta({
 });
 
 const values = [
-  { title: "Experience", text: "Seven years installing laminate, LVT, engineered wood, herringbone and staircase flooring, with the know-how that only comes from doing it day in, day out." },
-  { title: "Professionalism", text: "We turn up when we say we will, communicate clearly and treat your home or business with respect." },
-  { title: "Attention to detail", text: "Balanced cuts, true patterns, neat thresholds and tidy edges — the small things that make a floor look exceptional." },
-  { title: "Customer satisfaction", text: "Every project is approached with care so the finished floor meets your expectations. That is how our reputation has grown." },
-  { title: "Fully insured", text: "Sherwood Floors is fully insured, giving homeowners and businesses complete peace of mind." },
-  { title: "Domestic & commercial", text: "From a single room to a whole house or a commercial premises, every job gets the same standard of workmanship." },
+  { title: "Experience", text: "Seven years installing laminate, LVT, engineered wood, herringbone and staircases." },
+  { title: "Professionalism", text: "We turn up when we say we will, communicate clearly and respect your home." },
+  { title: "Attention to detail", text: "Balanced cuts, true patterns, neat thresholds and tidy edges." },
+  { title: "Customer satisfaction", text: "Every project is approached with care, so the finished floor meets your expectations." },
 ];
 
 export default function AboutPage() {
@@ -43,25 +41,14 @@ export default function AboutPage() {
             <p className="eyebrow">Our story</p>
             <h2 className="display-2">Built on <em>reputation</em>, not shortcuts.</h2>
             <p className="lead" style={{ color: "var(--ink)" }}>
-              For seven years, Sherwood Floors has been installing floors for homeowners and businesses across Dublin and the
+              For seven years, Sherwood Floors has installed floors for homeowners and businesses across Dublin and the
               surrounding counties.
             </p>
             <p>
-              Our reputation has been built the traditional way — one project at a time, through careful workmanship and by
-              looking after our customers. Many of the details that matter most in flooring are the ones you never notice when
-              they are done properly: a level base, a pattern that runs true, a clean cut around a door frame, a staircase nosing
-              that lines up perfectly.
+              Our reputation has been built one project at a time. The details that matter most are often the ones you never
+              notice when they are done properly: a level base, a pattern that runs true, a clean cut around a door frame. We
+              listen, give honest advice and look after every customer.
             </p>
-            <p>
-              Customer service is at the heart of how we work. We listen to what you want, give honest advice about what will
-              work best in your space, and approach every job with care so that the finished result meets your expectations.
-            </p>
-            <ul className="check-list">
-              <li><Check size={18} /> {site.yearsExperience} years of flooring experience</li>
-              <li><Check size={18} /> Fully insured</li>
-              <li><Check size={18} /> Domestic and commercial projects</li>
-              <li><Check size={18} /> Dublin, Meath, Kildare, Wicklow and towards Drogheda</li>
-            </ul>
           </div>
           <div className="split__media" data-reveal data-reveal-delay={1}>
             <div className="collage collage--flip">
@@ -70,11 +57,8 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
-      </section>
-
-      <section className="section section--tight section--paper" aria-label="At a glance">
         <div className="container">
-          <div className="stat-row" data-reveal>
+          <div className="stat-row spacer-top" data-reveal>
             <div className="stat"><strong>{site.yearsExperience}</strong><span>Years’ experience</span></div>
             <div className="stat"><strong>6</strong><span>Specialist services</span></div>
             <div className="stat"><strong>5</strong><span>Counties &amp; regions served</span></div>
@@ -83,12 +67,12 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section section--forest">
+      <section className="section section--forest" aria-labelledby="values-title">
         <div className="container">
-          <SectionHeading eyebrow="What we stand for" tone="light" title={<>The way we <em>work</em>.</>} />
-          <ul className="points">
+          <SectionHeading eyebrow="What we stand for" tone="light" title={<span id="values-title">The way we <em>work</em>.</span>} />
+          <ul className="points points--4">
             {values.map((v, i) => (
-              <li className="point" key={v.title} data-reveal data-reveal-delay={i % 3}>
+              <li className="point" key={v.title} data-reveal data-reveal-delay={i % 4}>
                 <span className="point__num">0{i + 1}</span>
                 <h3>{v.title}</h3>
                 <p>{v.text}</p>
@@ -98,13 +82,21 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section section--cream">
-        <div className="container quote-block" data-reveal>
-          <FullLogo className="about-logo" />
-          <p>“Every project is approached with care, ensuring the finished result meets our customers’ expectations.”</p>
-          <div className="btn-row spacer-top" style={{ justifyContent: "center" }}>
-            <Button href="/projects/" arrow>See our projects</Button>
-            <Button href="/services/" variant="outline">Our services</Button>
+      <section className="section section--compact section--paper" aria-labelledby="work-title">
+        <div className="container">
+          <div className="split-heading">
+            <SectionHeading eyebrow="Our work" title={<span id="work-title">Seen <em>underfoot</em>.</span>} />
+            <div className="split-heading__aside" data-reveal>
+              <p>A few recent floors. Every photograph is of our own work.</p>
+              <Link href="/projects/" className="text-link">See all projects <ArrowRight size={15} /></Link>
+            </div>
+          </div>
+          <div className="photo-strip" data-reveal>
+            {["LH4", "L3", "E6", "LVT3"].map((id) => (
+              <Link key={id} href="/projects/" className="frame photo-strip__item" aria-label={`See our projects: ${photo(id).alt}`}>
+                <Photo id={id} sizes="(min-width: 960px) 25vw, 50vw" position="50% 62%" />
+              </Link>
+            ))}
           </div>
         </div>
       </section>

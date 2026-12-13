@@ -45,3 +45,12 @@ export const GoogleG = ({ className, size = 22 }: P) => (
     <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z" />
   </svg>
 );
+export const Pause = ({ className, size }: P) => (
+  <svg {...base(size)} className={className}><path d="M9 5v14M15 5v14" /></svg>
+);
+export const Play = ({ className, size }: P) => (
+  <svg {...base(size)} className={className}><path d="M7 5v14l12-7z" /></svg>
+);
+export const Expand = ({ className, size }: P) => (
+  <svg {...base(size)} className={className}><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" /></svg>
+);

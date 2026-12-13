@@ -27,9 +27,9 @@ const secondary: Record<string, string> = {
 };
 
 const process = [
-  { title: "Get in touch", text: "WhatsApp, call or email us. Tell us about the rooms, the look you’re after and your timing — photos are welcome." },
+  { title: "Get in touch", text: "WhatsApp, call or email us. Tell us about the rooms, the look you’re after and your timing. Photos are welcome." },
   { title: "Your quote", text: "We talk through your options, look at the space and provide a clear, free quote." },
-  { title: "Preparation", text: "We prepare the subfloor properly — including levelling where needed — so the new floor starts on a sound base." },
+  { title: "Preparation", text: "We prepare the subfloor properly (including levelling where needed) so the new floor starts on a sound base." },
   { title: "Installation", text: "Your floor is installed with care and precision, with tidy finishing at doors, thresholds and skirting." },
 ];
 
@@ -61,7 +61,7 @@ export default function ServicesPage() {
               <div data-reveal data-reveal-delay={1}>
                 <span className="service-row__num" aria-hidden>{s.number}</span>
                 <h2 className="display-2">{s.name}</h2>
-                <p>{s.lead}</p>
+                <p>{s.cardText}</p>
                 <ul className="tag-list" aria-label={`${s.name} options`}>
                   {s.options.slice(0, 5).map((o) => <li key={o.title}>{o.title}</li>)}
                 </ul>

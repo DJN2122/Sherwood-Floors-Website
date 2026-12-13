@@ -71,7 +71,6 @@ export default function GoogleReviews() {
                   <Stars rating={r.rating} real={isReal} />
                   {r.placeholder && <span className="review-card__flag">Sample</span>}
                 </div>
-                
                 <p className="review-card__text">{r.text}</p>
                 {r.project && <p className="review-card__project">{r.project}</p>}
               </li>
@@ -79,15 +78,6 @@ export default function GoogleReviews() {
           })}
         </ul>
 
-        <div className="reviews__cta" data-reveal>
-          <p>
-            <strong>Had your floor fitted by Sherwood Floors?</strong> We’d love to hear how it went — your feedback helps
-            other homeowners choose with confidence.
-          </p>
-          <Button href={reviewHref} variant="outline" arrow>
-            {site.google.writeReviewUrl ? "Write a review" : "Share your feedback"}
-          </Button>
-        </div>
       </div>
     </section>
   );

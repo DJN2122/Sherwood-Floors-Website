@@ -6,7 +6,7 @@ const WIDTHS = [480, 800, 1200];
 
 type Props = {
   id: string;
-  /** `sizes` attribute — describe how wide the image renders so the browser picks the right file. */
+  /** `sizes` attribute: describe how wide the image renders so the browser picks the right file. */
   sizes?: string;
   priority?: boolean;
   className?: string;

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: "Sherwood Floors | Flooring Installation Dublin", template: "%s | Sherwood Floors" },
   description:
-    "Sherwood Floors — premium flooring installation in Dublin, Meath, Kildare and Wicklow. Laminate, LVT, engineered wood, herringbone, staircases and subfloor levelling.",
+    "Sherwood Floors: premium flooring installation in Dublin, Meath, Kildare and Wicklow. Laminate, LVT, engineered wood, herringbone, staircases and subfloor levelling.",
   applicationName: site.name,
   icons: {
     icon: [{ url: "/favicon-48.png", sizes: "48x48", type: "image/png" }, { url: "/icon-512.png", sizes: "512x512", type: "image/png" }],

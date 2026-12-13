@@ -24,7 +24,7 @@ export const site = {
     message:
       "Hi Sherwood Floors, I'm interested in getting a quote for flooring installation. Could you please provide some more information?",
   },
-  // Google Business Profile links — paste them in once the profile is set up.
+  // Google Business Profile links. Paste them in once the profile is set up.
   // While empty, the "view" button is hidden and "leave a review" falls back to email feedback.
   google: {
     reviewsUrl: "", // e.g. the Google Maps / Search link to the business profile reviews

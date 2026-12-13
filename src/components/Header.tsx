@@ -71,7 +71,7 @@ export default function Header() {
       <a href="#main" className="skip-link">Skip to content</a>
       <header className={["site-header", scrolled && "is-scrolled", menuOpen && "is-menu-open"].filter(Boolean).join(" ")}>
         <div className="site-header__inner container">
-          <Link href="/" className="site-header__logo" aria-label="Sherwood Floors — home">
+          <Link href="/" className="site-header__logo" aria-label="Sherwood Floors, home">
             <Logo />
           </Link>
 
@@ -158,7 +158,7 @@ export default function Header() {
 
       <div id="mobile-menu" className={["mobile-menu", menuOpen && "is-open"].filter(Boolean).join(" ")} aria-hidden={!menuOpen} inert={!menuOpen}>
         <div className="mobile-menu__top">
-          <Link href="/" className="mobile-menu__logo" aria-label="Sherwood Floors — home">
+          <Link href="/" className="mobile-menu__logo" aria-label="Sherwood Floors, home">
             <Logo tone="cream" />
           </Link>
           <button type="button" className="mobile-menu__close" onClick={() => setMenuOpen(false)} aria-label="Close menu">
@@ -183,15 +183,19 @@ export default function Header() {
                   <Chevron size={22} />
                 </button>
               </div>
-              <ul id="mobile-services" className="mobile-menu__sub">
-                {services.map((s) => (
-                  <li key={s.slug}>
-                    <Link href={`/services/${s.slug}/`} tabIndex={mobileServices ? undefined : -1}>
-                      <span>{s.number}</span> {s.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              {/* One grid track wraps the whole list, so collapsing it to 0fr hides every item together */}
+              <div id="mobile-services" className="mobile-menu__sub">
+                <ul>
+                  {services.map((s) => (
+                    <li key={s.slug}>
+                      <Link href={`/services/${s.slug}/`}>
+                        <span className="mobile-menu__num" aria-hidden>{s.number}</span>
+                        <span>{s.name}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </li>
             {nav.filter((n) => !("hasMenu" in n)).map((n) => (
               <li key={n.href}>

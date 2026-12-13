@@ -78,3 +78,33 @@ export function photo(id: string): Photo {
   return p;
 }
 export const photosFor = (ids: string[]) => ids.map(photo);
+
+/**
+ * Project galleries, one per image folder in /images. Every photograph appears in exactly
+ * one gallery (the folder it lives in), so nothing is repeated on the Projects page.
+ */
+export type GalleryGroup = {
+  key: string;
+  title: string;
+  short: string;
+  folder: string;
+  service: string;
+  text: string;
+  /** Representative photo used on category cards */
+  cover: string;
+  ids: string[];
+};
+
+const groupDefs: Omit<GalleryGroup, "ids">[] = [
+  { key: "laminate", title: "Laminate Flooring", short: "Laminate", folder: "laminate", service: "laminate-flooring", cover: "L5", text: "Hard-wearing wood looks for kitchens, hallways and family rooms." },
+  { key: "lvt", title: "LVT Flooring", short: "LVT", folder: "lvt", service: "lvt-flooring", cover: "LVT2", text: "Warm, quiet and water-resistant, in plank and herringbone formats." },
+  { key: "engineered", title: "Engineered Wood Flooring", short: "Engineered Wood", folder: "engineered", service: "engineered-wood-flooring", cover: "E4", text: "Real oak in wide planks, herringbone and bordered designs." },
+  { key: "herringbone", title: "Herringbone Flooring", short: "Herringbone", folder: "laminate-herringbone", service: "herringbone-flooring", cover: "LH2", text: "The classic pattern, set out precisely from the centre line." },
+  { key: "stairs", title: "Staircase Flooring", short: "Staircases", folder: "stairs", service: "staircase-flooring", cover: "S7", text: "Treads and risers measured, cut and fitted step by step." },
+  { key: "subfloor", title: "Subfloor Levelling", short: "Subfloor", folder: "self-levelling", service: "subfloor-preparation", cover: "SL3", text: "The flat, sound base that every floor we fit sits on." },
+];
+
+export const galleries: GalleryGroup[] = groupDefs.map((g) => ({
+  ...g,
+  ids: photos.filter((p) => p.src.startsWith(`${g.folder}/`)).map((p) => p.id),
+}));

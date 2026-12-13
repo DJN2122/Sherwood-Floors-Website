@@ -1,31 +1,28 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Button from "@/components/Button";
 import CtaBand from "@/components/CtaBand";
-import Gallery from "@/components/Gallery";
 import PageHero from "@/components/PageHero";
-import { photos } from "@/data/images";
+import PhotoGallery from "@/components/PhotoGallery";
+import { ArrowRight, WhatsApp } from "@/components/Icons";
+import { galleries } from "@/data/images";
 import { site, whatsappUrl } from "@/data/site";
-import { WhatsApp } from "@/components/Icons";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
   title: "Our Projects | Flooring Installations in Dublin | Sherwood Floors",
   description:
-    "Browse real flooring installations by Sherwood Floors: herringbone, engineered wood, laminate, LVT, staircases and subfloor levelling in homes across Dublin and surrounding counties.",
+    "Browse real flooring installations by Sherwood Floors: laminate, LVT, engineered wood, herringbone, staircases and subfloor levelling in homes across Dublin and surrounding counties.",
   path: "/projects/",
 });
 
-// Interleave categories so the default "All" view has variety
-const order = ["E7", "LH3", "S7", "LVT5", "E3", "L1", "S2", "E9", "LH2", "LVT1", "E5", "S3", "L5", "E8", "SL3", "LVT2", "E1", "S1", "LH1", "L2", "E4", "LVT4", "S6", "E6", "L4", "SL2", "LH4", "S4", "E2", "LVT3", "L3", "S5", "L6", "SL1"];
-
 export default function ProjectsPage() {
-  const ids = [...order, ...photos.map((p) => p.id).filter((id) => !order.includes(id))];
   return (
     <>
       <PageHero
         eyebrow="Our projects"
         title={<>Our work, <em>floor</em> by floor.</>}
-        lead="A portfolio of real Sherwood Floors installations — every photograph taken on our own projects in homes and spaces across Dublin and the surrounding counties."
+        lead="Real Sherwood Floors installations, grouped by flooring type. Select any photograph to view it full screen."
         image="E8"
         imagePosition="50% 60%"
         crumbs={[{ label: "Projects" }]}
@@ -36,13 +33,46 @@ export default function ProjectsPage() {
         </div>
       </PageHero>
 
-      <section className="section section--paper" aria-label="Project gallery">
-        <div className="container">
-          <Gallery ids={ids} filters={["herringbone", "engineered", "laminate", "lvt", "stairs", "subfloor"]} label="Sherwood Floors projects" />
-        </div>
-      </section>
+      <nav className="project-nav" aria-label="Jump to a flooring category">
+        <ul className="container project-nav__list">
+          {galleries.map((g) => (
+            <li key={g.key}>
+              <a href={`#${g.key}`} className="project-nav__link">
+                {g.short} <span>{g.ids.length}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
-      <CtaBand title="Like what you see?" image="E9" />
+      {galleries.map((g, i) => (
+        <section
+          key={g.key}
+          id={g.key}
+          className={`section section--compact ${i % 2 ? "section--cream" : "section--paper"} project-group`}
+          aria-labelledby={`${g.key}-title`}
+        >
+          <div className="container">
+            <header className="project-group__head" data-reveal>
+              <div>
+                <p className="eyebrow">{String(i + 1).padStart(2, "0")} · {g.ids.length} photographs</p>
+                <h2 id={`${g.key}-title`} className="display-2">{g.title}</h2>
+              </div>
+              <div className="project-group__aside">
+                <p>{g.text}</p>
+                <Link href={`/services/${g.service}/`} className="text-link">
+                  About this service <ArrowRight size={15} />
+                </Link>
+              </div>
+            </header>
+            <div data-reveal>
+              <PhotoGallery ids={g.ids} label={`${g.title} photographs`} layout={g.ids.length <= 4 ? "collage" : "carousel"} />
+            </div>
+          </div>
+        </section>
+      ))}
+
+      <CtaBand title="Like what you see?" image="L3" />
     </>
   );
 }

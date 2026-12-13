@@ -6,7 +6,7 @@ import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
 import { Pin, WhatsApp } from "@/components/Icons";
 import { services } from "@/data/services";
-import { site, whatsappUrl } from "@/data/site";
+import { whatsappUrl } from "@/data/site";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -20,7 +20,7 @@ const regions = [
   {
     name: "Dublin",
     heading: "Flooring installation in Dublin",
-    text: "Dublin is at the heart of the area we serve. We install laminate, LVT, engineered wood, herringbone and staircase flooring in homes and commercial premises across the city and county — from period houses to new-build apartments.",
+    text: "Dublin is at the heart of the area we serve. We install laminate, LVT, engineered wood, herringbone and staircase flooring in homes and commercial premises across the city and county, from period houses to new-build apartments.",
   },
   {
     name: "Meath",
@@ -40,7 +40,7 @@ const regions = [
   {
     name: "Towards Drogheda",
     heading: "North Dublin and towards Drogheda",
-    text: "To the north, we cover the coastal corridor up towards Drogheda — bringing the same care and workmanship to every project, wherever it is.",
+    text: "To the north, we cover the coastal corridor up towards Drogheda, bringing the same care and workmanship to every project, wherever it is.",
   },
 ];
 
@@ -65,7 +65,7 @@ export default function ServiceAreasPage() {
           <SectionHeading
             eyebrow="Where we work"
             title={<>Local flooring specialists for the <em>greater Dublin</em> area.</>}
-            intro="Not sure whether we cover your location? Get in touch — if you are within reach of Dublin, there is a very good chance we can help."
+            intro="Not sure whether we cover your location? Get in touch. If you are within reach of Dublin, there is a very good chance we can help."
           />
           <ul className="area-list">
             {regions.map((r, i) => (
@@ -80,21 +80,14 @@ export default function ServiceAreasPage() {
         </div>
       </section>
 
-      <section className="section section--cream">
-        <div className="container">
-          <SectionHeading eyebrow="Available in every area" title={<>Our flooring <em>services</em></>} />
-          <ul className="options">
+      <section className="section section--compact section--cream" aria-labelledby="available-title">
+        <div className="container center">
+          <h2 id="available-title" className="other-services__title">Available in <em>every area</em></h2>
+          <ul className="chip-links">
             {services.map((s) => (
-              <li className="option" key={s.slug} data-reveal>
-                <span className="option__num">{s.number}</span>
-                <h3><Link href={`/services/${s.slug}/`} style={{ textDecoration: "none" }}>{s.name}</Link></h3>
-                <p>{s.cardText}</p>
-              </li>
+              <li key={s.slug}><Link href={`/services/${s.slug}/`}>{s.name}</Link></li>
             ))}
           </ul>
-          <p className="muted spacer-top">
-            Call <a href={site.phone.href}>{site.phone.display}</a> or <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">message us on WhatsApp</a> for a free quote.
-          </p>
         </div>
       </section>
 

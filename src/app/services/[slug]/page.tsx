@@ -2,17 +2,18 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Button from "@/components/Button";
 import CtaBand from "@/components/CtaBand";
-import Gallery from "@/components/Gallery";
+import Link from "next/link";
+import Photo from "@/components/Photo";
+import PhotoGallery from "@/components/PhotoGallery";
 import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
-import ServiceCard from "@/components/ServiceCard";
 import { getService, services } from "@/data/services";
 import { site, whatsappUrl } from "@/data/site";
-import { WhatsApp } from "@/components/Icons";
+import { ArrowRight, WhatsApp } from "@/components/Icons";
 import { pageMeta } from "@/lib/seo";
 import { srcFor } from "@/components/Photo";
-import { photo } from "@/data/images";
+import { galleries, photo } from "@/data/images";
 
 type Params = { slug: string };
 
@@ -27,16 +28,6 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return pageMeta({ title: s.seoTitle, description: s.metaDescription, path: `/services/${s.slug}/`, image: srcFor(photo(s.heroImage), 1200) });
 }
 
-// Most relevant gallery filter for each page
-const projectFilter: Record<string, string> = {
-  "laminate-flooring": "laminate",
-  "lvt-flooring": "lvt",
-  "engineered-wood-flooring": "engineered",
-  "herringbone-flooring": "herringbone",
-  "staircase-flooring": "stairs",
-  "subfloor-preparation": "subfloor",
-};
-
 const ctaTitle: Record<string, string> = {
   "laminate-flooring": "Planning a new laminate floor?",
   "lvt-flooring": "Planning a new LVT floor?",
@@ -46,10 +37,24 @@ const ctaTitle: Record<string, string> = {
   "subfloor-preparation": "Start with the right foundation.",
 };
 
+// Closing-band photo from outside the page's own gallery, so no photograph is repeated
+const ctaImage: Record<string, string> = {
+  "laminate-flooring": "LVT3",
+  "lvt-flooring": "L4",
+  "engineered-wood-flooring": "L6",
+  "herringbone-flooring": "E2",
+  "staircase-flooring": "L2",
+  "subfloor-preparation": "LVT1",
+};
+
 export default async function ServicePage({ params }: { params: Promise<Params> }) {
   const s = getService((await params).slug);
   if (!s) notFound();
-  const related = s.related.map((r) => getService(r)!).filter(Boolean);
+  const others = services.filter((o) => o.slug !== s.slug);
+  const gallery = galleries.find((g) => g.service === s.slug);
+  const galleryKey = gallery?.key ?? "";
+  // Skip the hero photograph in larger sets so it is not shown twice on the page
+  const workIds = s.gallery.length > 4 ? s.gallery.filter((id) => id !== s.heroImage) : s.gallery;
 
   return (
     <>
@@ -67,98 +72,90 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         </div>
       </PageHero>
 
-      {/* Introduction */}
+      {/* Introduction + options */}
       <section className="section section--paper">
-        <div className="container intro-grid">
+        <div className="container service-intro">
           <div data-reveal>
             <p className="eyebrow">{s.name} in Dublin</p>
-            <p className="lead">{s.body[0]}</p>
+            <p className="service-intro__lead">{s.body[0]}</p>
+            {s.body.slice(1).map((b, i) => <p key={i} className="muted">{b}</p>)}
           </div>
-          <div className="intro-grid__body" data-reveal data-reveal-delay={1}>
-            {s.body.slice(1).map((b, i) => <p key={i}>{b}</p>)}
-            <p>
-              We install {s.name.toLowerCase()} for domestic and commercial customers throughout Dublin, Meath, Kildare and
-              Wicklow, and north towards Drogheda.
-            </p>
+          <div data-reveal data-reveal-delay={1}>
+            <h2 className="service-intro__heading">{s.optionsHeading}</h2>
+            <ol className="option-list">
+              {s.options.map((o) => (
+                <li key={o.title}>
+                  <h3>{o.title}</h3>
+                  <p>{o.text}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
 
-      {/* Options */}
-      <section className="section section--cream">
-        <div className="container">
-          <SectionHeading eyebrow="Options" title={s.optionsHeading} />
-          <ul className="options">
-            {s.options.map((o, i) => (
-              <li className="option" key={o.title} data-reveal data-reveal-delay={i % 3}>
-                <span className="option__num">0{i + 1}</span>
-                <h3>{o.title}</h3>
-                <p>{o.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Gallery */}
-      <section className="section section--paper" aria-labelledby="gallery-title">
+      {/* Our work */}
+      <section className="section section--cream" aria-labelledby="gallery-title">
         <div className="container">
           <div className="split-heading">
-            <SectionHeading eyebrow="Our work" title={<span id="gallery-title">{s.short} projects</span>} />
+            <SectionHeading eyebrow="Our work" title={<span id="gallery-title">{s.short.replace(/s$/, "")} <em>projects</em></span>} />
             <div className="split-heading__aside" data-reveal>
-              <p>A selection of {s.name.toLowerCase()} installed by Sherwood Floors. Select any photograph to view it larger.</p>
-              <Button href={`/projects/?category=${projectFilter[s.slug]}`} variant="outline" arrow>See all projects</Button>
+              <p>Select any photograph to view it full screen.</p>
+              <Link href={`/projects/#${galleryKey}`} className="text-link">See all projects <ArrowRight size={15} /></Link>
             </div>
           </div>
-          <Gallery ids={s.gallery} columns={3} label={`${s.name} photographs`} />
-        </div>
-      </section>
-
-      {/* Benefits */}
-      <section className="section section--forest">
-        <div className="container">
-          <SectionHeading eyebrow="Benefits" tone="light" title={<>Why choose <em>{s.short === "LVT" ? "LVT" : s.short.toLowerCase()}</em>?</>} />
-          <div className="benefits">
-            {s.benefits.map((b, i) => (
-              <div className="benefit" key={b.title} data-reveal data-reveal-delay={i}>
-                <h3>{b.title}</h3>
-                <p>{b.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Considerations */}
-      <section className="section section--paper">
-        <div className="container considerations">
           <div data-reveal>
-            <p className="eyebrow">Key considerations</p>
-            <h2 className="display-2" style={{ color: "var(--forest)", marginBottom: "1.25rem" }}>Good to know before you <em>begin</em>.</h2>
-            <p className="muted">Every space is different. We’ll talk you through these points when we discuss your project.</p>
+            <PhotoGallery ids={workIds} label={`${s.name} photographs`} layout={workIds.length <= 4 ? "collage" : "carousel"} />
           </div>
-          <ul className="consider-list" data-reveal data-reveal-delay={1}>
-            {s.considerations.map((c) => (
-              <li key={c.title}>
-                <h3>{c.title}</h3>
-                <p>{c.text}</p>
+        </div>
+      </section>
+
+      {/* Benefits + good to know */}
+      <section className="section section--forest">
+        <div className="container service-why">
+          <div>
+            <SectionHeading eyebrow="Benefits" tone="light" title={<>Why choose <em>{s.short === "LVT" ? "LVT" : s.short.toLowerCase()}</em>?</>} />
+            <div className="benefits benefits--2">
+              {s.benefits.map((b, i) => (
+                <div className="benefit" key={b.title} data-reveal data-reveal-delay={i % 2}>
+                  <h3>{b.title}</h3>
+                  <p>{b.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <aside className="good-to-know" aria-labelledby="gtk-title" data-reveal data-reveal-delay={1}>
+            <h2 id="gtk-title">Good to know</h2>
+            <ul>
+              {s.considerations.map((c) => (
+                <li key={c.title}>
+                  <h3>{c.title}</h3>
+                  <p>{c.text}</p>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      {/* Other services */}
+      <section className="section section--compact section--paper" aria-labelledby="other-title">
+        <div className="container">
+          <h2 id="other-title" className="other-services__title" data-reveal>Explore our other <em>flooring</em></h2>
+          <ul className="other-services" data-reveal>
+            {others.map((o) => (
+              <li key={o.slug}>
+                <Link href={`/services/${o.slug}/`} className="other-service">
+                  <span className="other-service__media"><Photo id={o.cardImage} sizes="(min-width: 960px) 18vw, 40vw" position="50% 65%" /></span>
+                  <span className="other-service__name">{o.name} <ArrowRight size={14} /></span>
+                </Link>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* Related */}
-      <section className="section section--cream" aria-labelledby="related-title">
-        <div className="container">
-          <SectionHeading eyebrow="Related services" title={<span id="related-title">You may also <em>consider</em></span>} />
-          <div className="service-grid">
-            {related.map((r) => <ServiceCard key={r.slug} service={r} />)}
-          </div>
-        </div>
-      </section>
-
-      <CtaBand title={ctaTitle[s.slug]} image={[...s.gallery].reverse().find((id) => id !== s.heroImage && id !== s.cardImage)} />
+      <CtaBand title={ctaTitle[s.slug]} image={ctaImage[s.slug]} />
 
       <JsonLd
         data={{

@@ -32,6 +32,9 @@ before `dev` and `build`. It creates responsive WebP versions (480/800/1200 px) 
 logo crops in `public/brand/`, the favicon/app icons and `public/og-image.jpg`.
 
 To add a photo, put it in the right `/images` folder and add an entry in `src/data/images.ts`.
+The Projects page groups photos by folder automatically (one gallery per folder, each photo shown once):
+larger sets appear as an auto-playing carousel, sets of four or fewer as a collage. Any photo opens full screen.
+Carousels pause on hover, focus and touch, stop when off-screen, and do not autoplay for visitors who prefer reduced motion.
 
 ## Configuration
 
