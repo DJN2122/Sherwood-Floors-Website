@@ -1,0 +1,138 @@
+{
+  "engineered/e1": {
+    "width": 1200,
+    "height": 1600
+  },
+  "engineered/e2": {
+    "width": 1200,
+    "height": 1600
+  },
+  "engineered/e3": {
+    "width": 1200,
+    "height": 1600
+  },
+  "engineered/e4": {
+    "width": 1200,
+    "height": 1600
+  },
+  "engineered/e5": {
+    "width": 1200,
+    "height": 1600
+  },
+  "engineered/e6": {
+    "width": 1200,
+    "height": 1600
+  },
+  "engineered/e7": {
+    "width": 1200,
+    "height": 1600
+  },
+  "engineered/e8": {
+    "width": 1200,
+    "height": 1600
+  },
+  "engineered/e9": {
+    "width": 1200,
+    "height": 1600
+  },
+  "laminate/l1": {
+    "width": 1200,
+    "height": 1600
+  },
+  "laminate/l2": {
+    "width": 1200,
+    "height": 1600
+  },
+  "laminate/l3": {
+    "width": 1200,
+    "height": 1600
+  },
+  "laminate/l4": {
+    "width": 1200,
+    "height": 1600
+  },
+  "laminate/l5": {
+    "width": 1200,
+    "height": 1600
+  },
+  "laminate/l6": {
+    "width": 1200,
+    "height": 1600
+  },
+  "laminate-herringbone/lh1": {
+    "width": 1200,
+    "height": 1600
+  },
+  "laminate-herringbone/lh2": {
+    "width": 1200,
+    "height": 1600
+  },
+  "laminate-herringbone/lh3": {
+    "width": 1200,
+    "height": 1600
+  },
+  "laminate-herringbone/lh4": {
+    "width": 1200,
+    "height": 1600
+  },
+  "lvt/lvt1": {
+    "width": 1200,
+    "height": 1600
+  },
+  "lvt/lvt2": {
+    "width": 1200,
+    "height": 1600
+  },
+  "lvt/lvt3": {
+    "width": 1200,
+    "height": 1600
+  },
+  "lvt/lvt4": {
+    "width": 1200,
+    "height": 1600
+  },
+  "lvt/lvt5": {
+    "width": 1200,
+    "height": 1600
+  },
+  "self-levelling/sl1": {
+    "width": 1200,
+    "height": 1600
+  },
+  "self-levelling/sl2": {
+    "width": 1200,
+    "height": 1600
+  },
+  "self-levelling/sl3": {
+    "width": 1200,
+    "height": 1600
+  },
+  "stairs/s1": {
+    "width": 1200,
+    "height": 1600
+  },
+  "stairs/s2": {
+    "width": 1200,
+    "height": 1600
+  },
+  "stairs/s3": {
+    "width": 1200,
+    "height": 1600
+  },
+  "stairs/s4": {
+    "width": 1200,
+    "height": 1600
+  },
+  "stairs/s5": {
+    "width": 1200,
+    "height": 1600
+  },
+  "stairs/s6": {
+    "width": 1200,
+    "height": 1600
+  },
+  "stairs/s7": {
+    "width": 1200,
+    "height": 1600
+  }
+}
